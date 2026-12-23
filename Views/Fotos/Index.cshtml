@@ -1,24 +1,36 @@
 @model ListaFotosViewModel
 @{
-    ViewData["Title"] = "Fotos pendientes";
+    var procesadas = Model.Carpeta == TipoCarpeta.Procesadas;
+    var tipo = procesadas ? "procesadas" : "pendientes";
+    ViewData["Title"] = $"Fotos {tipo}";
     var hayBusqueda = !string.IsNullOrWhiteSpace(Model.Buscar);
     var desde = Math.Max(1, Math.Min(Model.Pagina - 2, Model.Paginas - 4));
     var hasta = Math.Min(Model.Paginas, desde + 4);
-    string? Pag(int p) => Url.Action("Index", new { buscar = Model.Buscar, pagina = p });
+    string? Pag(int p) => Url.Action("Index", new { carpeta = Model.Carpeta, buscar = Model.Buscar, pagina = p });
 }
 
 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
     <div class="pagina-encabezado py-3 px-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
         <div>
-            <h1 class="h3 fw-semibold mb-0">Fotos pendientes</h1>
-            <small class="opacity-75">Elige una foto para recortarla y guardarla</small>
+            <h1 class="h3 fw-semibold mb-0">Fotos @tipo</h1>
+            <small class="opacity-75">@(procesadas ? "Elige una foto para volver a recortarla" : "Elige una foto para recortarla y guardarla")</small>
         </div>
         <a class="btn btn-sigb-primary rounded-pill px-4 text-nowrap align-self-start align-self-lg-center" asp-action="Camara" asp-route-cedula="@Model.Buscar">
             <i class="fas fa-camera me-1"></i> Tomar foto
         </a>
     </div>
 
+    <nav class="px-4 pt-3" aria-label="Carpetas">
+        <div class="nav nav-underline">
+            <a class="nav-link @(procesadas ? "" : "active")" aria-current="@(procesadas ? null : "page")"
+               asp-action="Index" asp-route-buscar="@Model.Buscar"><i class="fas fa-clock me-1" aria-hidden="true"></i> Pendientes</a>
+            <a class="nav-link @(procesadas ? "active" : "")" aria-current="@(procesadas ? "page" : null)"
+               asp-action="Index" asp-route-carpeta="@TipoCarpeta.Procesadas" asp-route-buscar="@Model.Buscar"><i class="fas fa-circle-check me-1" aria-hidden="true"></i> Procesadas</a>
+        </div>
+    </nav>
+
     <form method="get" asp-action="Index" role="search" class="px-4 py-3 d-flex flex-wrap align-items-center gap-2 border-bottom">
+        <input type="hidden" name="carpeta" value="@Model.Carpeta" />
         <div class="position-relative" style="flex:0 1 400px">
             <i class="fas fa-magnifying-glass text-secondary position-absolute top-50 translate-middle-y ms-3" aria-hidden="true"></i>
             <input name="buscar" type="search" class="form-control ps-5 rounded-pill" value="@Model.Buscar"
@@ -27,7 +39,7 @@
         <button class="btn btn-outline-sigb-navy rounded-pill px-4">Buscar</button>
         @if (hayBusqueda)
         {
-            <a class="btn btn-outline-secondary rounded-pill px-3" asp-action="Index"><i class="fas fa-xmark me-1"></i>Limpiar</a>
+            <a class="btn btn-outline-secondary rounded-pill px-3" asp-action="Index" asp-route-carpeta="@Model.Carpeta"><i class="fas fa-xmark me-1"></i>Limpiar</a>
         }
     </form>
 
@@ -39,7 +51,7 @@
     {
         <div class="text-center py-5">
             <i class="fas fa-images fs-1 text-secondary mb-3"></i>
-            <h2 class="h5 text-secondary mb-0">@(hayBusqueda ? $"No hay fotos pendientes con la cédula \"{Model.Buscar}\"" : "No hay fotos pendientes")</h2>
+            <h2 class="h5 text-secondary mb-0">@(hayBusqueda ? $"No hay fotos {tipo} con la cédula \"{Model.Buscar}\"" : $"No hay fotos {tipo}")</h2>
         </div>
     }
     else
@@ -48,9 +60,9 @@
             @foreach (var f in Model.Fotos)
             {
                 <li>
-                    <a class="foto-card" asp-action="Editar" asp-route-nombre="@f.Nombre" asp-route-buscar="@Model.Buscar">
+                    <a class="foto-card" asp-action="Editar" asp-route-carpeta="@f.Carpeta" asp-route-nombre="@f.Nombre" asp-route-buscar="@Model.Buscar">
                         <img loading="lazy" alt="No se puede leer"
-                             src="@Url.Action("Miniatura", new { nombre = f.Nombre, v = f.Version })" />
+                             src="@Url.Action("Miniatura", new { carpeta = f.Carpeta, nombre = f.Nombre, v = f.Version })" />
                         <span>@f.Cedula</span>
                     </a>
                 </li>
@@ -59,7 +71,7 @@
         <div class="card-footer bg-white border-top d-flex flex-wrap align-items-center justify-content-between gap-2 px-4 py-3">
             <small class="text-secondary">
                 Página <strong>@Model.Pagina</strong> de <strong>@Model.Paginas</strong> ·
-                <strong>@Model.Total</strong> @(Model.Total == 1 ? "foto pendiente" : "fotos pendientes")
+                <strong>@Model.Total</strong> @(Model.Total == 1 ? "foto" : "fotos")
             </small>
             @if (Model.Paginas > 1)
             {

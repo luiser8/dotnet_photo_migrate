@@ -6,8 +6,9 @@
     // tipo: 'success' se oculta solo; 'danger' queda hasta que el usuario lo cierre. Sin texto: limpia los avisos.
     window.avisar = (texto, tipo = 'danger') => {
         const contenedor = document.getElementById('avisos');
-        contenedor.replaceChildren();
-        if (!texto) return;
+        if (!texto) return contenedor.replaceChildren();
+        // Un error reemplaza al anterior, pero no tapa el resultado de un guardado.
+        contenedor.querySelectorAll('.toast-danger').forEach(t => t.remove());
 
         const aviso = document.getElementById('plantilla-aviso').content.firstElementChild.cloneNode(true);
         aviso.classList.add(`toast-${tipo}`);

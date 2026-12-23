@@ -3,7 +3,7 @@ using fotosmigracion.Service;
 namespace fotosmigracion.Models;
 
 public record ListaFotosViewModel(
-    IReadOnlyList<FotoArchivo> Fotos, string? Buscar, int Pagina, int Paginas, int Total, string? Error);
+    TipoCarpeta Carpeta, IReadOnlyList<FotoArchivo> Fotos, string? Buscar, int Pagina, int Paginas, int Total, string? Error);
 
 public record EditarFotoViewModel(
     FotoArchivo Foto, string? Buscar, int Posicion, int Total, string? Anterior, string? Siguiente,
@@ -11,6 +11,7 @@ public record EditarFotoViewModel(
 
 public class GuardarFotoRequest
 {
+    public TipoCarpeta Carpeta { get; set; }
     public string Nombre { get; set; } = "";
     public string Version { get; set; } = "";
     public int X { get; set; }

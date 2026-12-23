@@ -9,6 +9,9 @@ Al guardar:
 2. El recorte, en su resolución original, se guarda en la carpeta de procesadas como `cédula.jpg`
    (reemplaza el anterior si existe) y la foto se quita de las pendientes.
 
+En la pestaña **Procesadas** se ven las fotos ya guardadas y se pueden volver a recortar: al guardar se
+reemplazan el archivo, en la misma carpeta, y la foto de la base.
+
 También se puede tomar la foto con una cámara USB: la captura se guarda en pendientes como
 `cédula.jpg` y se abre el recorte, que es el paso que actualiza la base. Los navegadores solo
 permiten usar la cámara en `localhost` o por **HTTPS**.
@@ -37,6 +40,18 @@ las unidades mapeadas solo existen en la sesión del usuario.
     dotnet run
 
 Abre http://localhost:5080.
+
+### Base local de prueba
+
+`Db/CrearBaseLocal.sql` crea la base `FotosLocal` con la tabla `Alumnos`, el SP y unas cédulas de prueba:
+
+    sqlcmd -S localhost -E -C -i Db\CrearBaseLocal.sql
+
+Luego, en `appsettings.Development.json` (es el que manda con `dotnet run`):
+
+    "DefaultConnection": "Server=localhost;Database=FotosLocal;Trusted_Connection=True;TrustServerCertificate=True"
+
+Con SQL Server Express, usar `localhost\SQLEXPRESS` (en el JSON, `localhost\\SQLEXPRESS`).
 
 ## Ingreso
 

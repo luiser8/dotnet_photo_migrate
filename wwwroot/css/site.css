@@ -97,3 +97,8 @@ body.bg-light { background-color: var(--sigb-fondo) !important; }
     .editor { grid-template-columns: 1fr; }
     .lienzo { height: 60vh; }
 }
+
+/* Pestañas Pendientes / Procesadas */
+.nav-underline { --bs-nav-underline-link-active-color: var(--sigb-primary); gap: .5rem; }
+.nav-underline .nav-link { color: #6c757d; border-radius: 10px 10px 0 0; }
+.nav-underline .nav-link.active { background: none; border-bottom-color: var(--sigb-acento); }

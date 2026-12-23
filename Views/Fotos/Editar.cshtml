@@ -56,6 +56,24 @@
                     <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" asp-action="Camara" asp-route-cedula="@Model.Foto.Cedula"><i class="fas fa-camera me-1"></i> Tomar otra</a>
                 </div>
 
+                <div>
+                    <button type="button" class="btn btn-sm btn-outline-sigb-navy rounded-pill px-3" data-bs-toggle="collapse" data-bs-target="#mejoras" aria-expanded="false" aria-controls="mejoras"><i class="fas fa-wand-magic-sparkles me-1"></i> Mejorar imagen</button>
+                    <div class="collapse" id="mejoras">
+                        <div class="mejoras mt-2">
+                            @foreach (var (campo, texto, minimo) in new[] { ("Luz", "Luz", -100), ("Contraste", "Contraste", -100), ("Color", "Color", -100), ("Nitidez", "Nitidez", 0) })
+                            {
+                                <label class="small fw-semibold" for="m@(campo)">@texto</label>
+                                <input type="range" class="form-range" id="m@(campo)" name="@campo" min="@minimo" max="100" step="5" value="0" />
+                                <output class="small text-muted" for="m@(campo)">0</output>
+                            }
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-sm btn-sigb-primary rounded-pill px-3" id="mejoraAuto" disabled>Automática</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="quitarMejoras">Quitar mejoras</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="comparar">
                     <figure>
                         <div class="previa" id="previa"></div>
@@ -81,6 +99,7 @@
                 <p class="small text-muted mb-0">@(procesada ? "Al guardar se reemplazan la foto procesada y la de la base de datos." : "Al guardar se actualiza la base de datos y la foto pasa de pendientes a procesadas.")</p>
             </aside>
         </form>
+        <svg id="filtros" width="0" height="0" class="position-absolute" aria-hidden="true"></svg>
     </div>
 </div>
 

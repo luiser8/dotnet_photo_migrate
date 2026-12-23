@@ -94,6 +94,13 @@ body.bg-light { background-color: var(--sigb-fondo) !important; }
 .comparar figure > img { object-fit: contain; }
 .previa { overflow: hidden; }
 .vacia { display: grid; place-items: center; }
+.mejoras { display: grid; grid-template-columns: auto minmax(0, 1fr) 2.5rem; gap: .35rem .75rem; align-items: center; padding: .9rem; border-radius: 12px; background: rgba(var(--sigb-primary-rgb), .05); }
+.mejoras > div { grid-column: 1 / -1; margin-top: .35rem; }
+.mejoras output { text-align: right; font-variant-numeric: tabular-nums; }
+.mejoras .form-range::-webkit-slider-thumb { background-color: var(--sigb-primary); }
+.mejoras .form-range::-moz-range-thumb { background-color: var(--sigb-primary); }
+.con-mejora .cropper-canvas img, .con-mejora .cropper-view-box img { filter: url(#mejoraLienzo); }
+.con-mejora .previa img { filter: url(#mejoraPrevia); }
 @media (max-width: 991px) {
     .editor { grid-template-columns: 1fr; }
     .lienzo { height: 60vh; }

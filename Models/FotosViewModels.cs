@@ -19,4 +19,8 @@ public class GuardarFotoRequest
     public int Ancho { get; set; }
     public int Alto { get; set; }
     public int Rotacion { get; set; }
+    public int Luz { get; set; }
+    public int Contraste { get; set; }
+    public int Color { get; set; }
+    public int Nitidez { get; set; }
 }

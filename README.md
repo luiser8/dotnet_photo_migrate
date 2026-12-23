@@ -9,6 +9,9 @@ Al guardar:
 2. El recorte, en su resolución original, se guarda en la carpeta de procesadas como `cédula.jpg`
    (reemplaza el anterior si existe) y la foto se quita de las pendientes.
 
+Al editar, **Mejorar imagen** permite ajustar luz, contraste, color y nitidez, o usar **Automática**. Se ve
+en la vista previa y se aplica al guardar, en el archivo y en la base.
+
 En la pestaña **Procesadas** se ven las fotos ya guardadas y se pueden volver a recortar: al guardar se
 reemplazan el archivo, en la misma carpeta, y la foto de la base.
 

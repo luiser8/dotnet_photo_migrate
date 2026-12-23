@@ -22,7 +22,7 @@ public class FotoService : IFotoService
         _logger = logger;
     }
 
-    public async Task<ResultadoGuardado> RecortarYGuardarAsync(FotoArchivo foto, Recorte recorte)
+    public async Task<ResultadoGuardado> RecortarYGuardarAsync(FotoArchivo foto, Recorte recorte, Mejora mejora)
     {
         if (recorte.Rotacion % 90 != 0)
             return new(false, "La rotación no es válida.");
@@ -47,8 +47,9 @@ public class FotoService : IFotoService
                     return new(false, $"El recorte es muy chico (mínimo {LadoMinimo} × {LadoMinimo} píxeles).");
 
                 using var recortada = Imagenes.Recortar(imagen, area);
-                paraBase = _reductor.ReducirParaBaseDeDatos(recortada);
-                await File.WriteAllBytesAsync(temporal, Imagenes.Jpeg(recortada, 92));
+                using var mejorada = Imagenes.Mejorar(recortada, mejora);
+                paraBase = _reductor.ReducirParaBaseDeDatos(mejorada);
+                await File.WriteAllBytesAsync(temporal, Imagenes.Jpeg(mejorada, 92));
             }
 
             // Primero la base: si falla o la cédula no existe, el archivo queda sin cambios.

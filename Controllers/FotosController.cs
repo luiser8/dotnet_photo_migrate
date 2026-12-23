@@ -85,7 +85,8 @@ public partial class FotosController : Controller
             return Conflict(new { mensaje = "Otra persona modificó esta foto. Recarga la página y vuelve a recortar." });
 
         var r = await _fotos.RecortarYGuardarAsync(foto,
-            new Recorte(datos.X, datos.Y, datos.Ancho, datos.Alto, datos.Rotacion));
+            new Recorte(datos.X, datos.Y, datos.Ancho, datos.Alto, datos.Rotacion),
+            new Mejora(datos.Luz, datos.Contraste, datos.Color, datos.Nitidez));
 
         if (r.Ok)
             _logger.LogInformation("{Usuario} guardó la foto {Archivo} de {Carpeta}", User.Identity?.Name, foto.Nombre, foto.Carpeta);

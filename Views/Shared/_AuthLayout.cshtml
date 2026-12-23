@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <partial name="_Cabeza" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth-body-page">
+    <main class="auth-container">
+        <div class="auth-header">
+            <div class="auth-logo"><img src="~/img/logo_psm.png" alt="Logo institucional" /></div>
+            <div class="d-flex flex-column lh-sm">
+                <span class="brand-title">Fotos de alumnos</span>
+                <span class="brand-subtitle">PSM BARCELONA</span>
+            </div>
+        </div>
+        <div class="p-4">@RenderBody()</div>
+    </main>
+    <partial name="_Pie" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

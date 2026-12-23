@@ -1,44 +1,31 @@
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Jpeg;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 
 namespace fotosmigracion.Service;
 
 public class ReduceImageSizeService : IReduceImageSizeService
 {
-    public byte[] ConvertirImagenABytes(string imageRoute)
+    private const int MaxBytes = 100 * 1024;
+    private const int LadoMaximo = 1000;
+
+    public byte[] ReducirParaBaseDeDatos(SKBitmap imagen)
     {
-        // Cargar la imagen original
-        using Image image = Image.Load(imageRoute);
-
-        // Crear una imagen en miniatura
-        image.Mutate(x => x.Resize(image.Width / 2, image.Height / 2));
-
-        // Guardar la imagen optimizada en un MemoryStream temporal
-        using MemoryStream ms = new();
-        // Configurar las opciones del codificador JPEG para reducir la calidad de la imagen
-        var encoderOptions = new JpegEncoder
+        // Un recorte ya puede ser chico: solo se achica si supera LadoMaximo.
+        for (var lado = LadoMaximo; ; lado = lado * 3 / 4)
         {
-            Quality = 75
-        };
-
-        // Guardar la imagen en el MemoryStream
-        image.Save(ms, encoderOptions);
-
-        // Si el tamaño de la imagen es mayor que 100KB, reducir la calidad
-        while (ms.Length > 100 * 1024) // 100KB
-        {
-            ms.SetLength(0); // Limpiar el MemoryStream
-
-            // Reducir la calidad de la imagen
-            encoderOptions = new JpegEncoder
+            using var copia = Imagenes.Achicar(imagen, lado);
+            for (var calidad = 85; calidad >= 45; calidad -= 10)
             {
-                Quality = encoderOptions.Quality - 10
-            };
-            image.Save(ms, encoderOptions);
+                var bytes = Imagenes.Jpeg(copia, calidad);
+                if (bytes.Length <= MaxBytes)
+                    return bytes;
+            }
         }
+    }
 
-        // Convertir el MemoryStream a byte[]
-        return ms.ToArray();
+    public byte[] CrearMiniatura(string ruta, int lado)
+    {
+        using var imagen = Imagenes.Cargar(File.ReadAllBytes(ruta), lado);
+        using var miniatura = Imagenes.Achicar(imagen, lado);
+        return Imagenes.Jpeg(miniatura, 75);
     }
 }

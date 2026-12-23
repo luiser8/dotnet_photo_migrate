@@ -1,0 +1,89 @@
+@model ListaFotosViewModel
+@{
+    ViewData["Title"] = "Fotos pendientes";
+    var hayBusqueda = !string.IsNullOrWhiteSpace(Model.Buscar);
+    var desde = Math.Max(1, Math.Min(Model.Pagina - 2, Model.Paginas - 4));
+    var hasta = Math.Min(Model.Paginas, desde + 4);
+    string? Pag(int p) => Url.Action("Index", new { buscar = Model.Buscar, pagina = p });
+}
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="pagina-encabezado py-3 px-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+            <h1 class="h3 fw-semibold mb-0">Fotos pendientes</h1>
+            <small class="opacity-75">Elige una foto para recortarla y guardarla</small>
+        </div>
+        <a class="btn btn-sigb-primary rounded-pill px-4 text-nowrap align-self-start align-self-lg-center" asp-action="Camara" asp-route-cedula="@Model.Buscar">
+            <i class="fas fa-camera me-1"></i> Tomar foto
+        </a>
+    </div>
+
+    <form method="get" asp-action="Index" role="search" class="px-4 py-3 d-flex flex-wrap align-items-center gap-2 border-bottom">
+        <div class="position-relative" style="flex:0 1 400px">
+            <i class="fas fa-magnifying-glass text-secondary position-absolute top-50 translate-middle-y ms-3" aria-hidden="true"></i>
+            <input name="buscar" type="search" class="form-control ps-5 rounded-pill" value="@Model.Buscar"
+                   placeholder="Buscar por cédula..." aria-label="Buscar por cédula" autocomplete="off" autofocus />
+        </div>
+        <button class="btn btn-outline-sigb-navy rounded-pill px-4">Buscar</button>
+        @if (hayBusqueda)
+        {
+            <a class="btn btn-outline-secondary rounded-pill px-3" asp-action="Index"><i class="fas fa-xmark me-1"></i>Limpiar</a>
+        }
+    </form>
+
+    @if (Model.Error is not null)
+    {
+        <div class="p-4"><div class="alert alert-danger border-0 rounded-3 mb-0" role="alert">@Model.Error</div></div>
+    }
+    else if (Model.Total == 0)
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-images fs-1 text-secondary mb-3"></i>
+            <h2 class="h5 text-secondary mb-0">@(hayBusqueda ? $"No hay fotos pendientes con la cédula \"{Model.Buscar}\"" : "No hay fotos pendientes")</h2>
+        </div>
+    }
+    else
+    {
+        <ul class="grilla p-4">
+            @foreach (var f in Model.Fotos)
+            {
+                <li>
+                    <a class="foto-card" asp-action="Editar" asp-route-nombre="@f.Nombre" asp-route-buscar="@Model.Buscar">
+                        <img loading="lazy" alt="No se puede leer"
+                             src="@Url.Action("Miniatura", new { nombre = f.Nombre, v = f.Version })" />
+                        <span>@f.Cedula</span>
+                    </a>
+                </li>
+            }
+        </ul>
+        <div class="card-footer bg-white border-top d-flex flex-wrap align-items-center justify-content-between gap-2 px-4 py-3">
+            <small class="text-secondary">
+                Página <strong>@Model.Pagina</strong> de <strong>@Model.Paginas</strong> ·
+                <strong>@Model.Total</strong> @(Model.Total == 1 ? "foto pendiente" : "fotos pendientes")
+            </small>
+            @if (Model.Paginas > 1)
+            {
+                <nav aria-label="Paginación de fotos">
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item @(Model.Pagina == 1 ? "disabled" : "")"><a class="page-link" href="@Pag(Model.Pagina - 1)" aria-label="Anterior">&laquo;</a></li>
+                        @if (desde > 1)
+                        {
+                            <li class="page-item"><a class="page-link" href="@Pag(1)">1</a></li>
+                            <li class="page-item disabled"><span class="page-link">…</span></li>
+                        }
+                        @for (var p = desde; p <= hasta; p++)
+                        {
+                            <li class="page-item @(p == Model.Pagina ? "active" : "")"><a class="page-link" href="@Pag(p)">@p</a></li>
+                        }
+                        @if (hasta < Model.Paginas)
+                        {
+                            <li class="page-item disabled"><span class="page-link">…</span></li>
+                            <li class="page-item"><a class="page-link" href="@Pag(Model.Paginas)">@Model.Paginas</a></li>
+                        }
+                        <li class="page-item @(Model.Pagina == Model.Paginas ? "disabled" : "")"><a class="page-link" href="@Pag(Model.Pagina + 1)" aria-label="Siguiente">&raquo;</a></li>
+                    </ul>
+                </nav>
+            }
+        </div>
+    }
+</div>

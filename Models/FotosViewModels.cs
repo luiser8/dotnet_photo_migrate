@@ -1,0 +1,21 @@
+using fotosmigracion.Service;
+
+namespace fotosmigracion.Models;
+
+public record ListaFotosViewModel(
+    IReadOnlyList<FotoArchivo> Fotos, string? Buscar, int Pagina, int Paginas, int Total, string? Error);
+
+public record EditarFotoViewModel(
+    FotoArchivo Foto, string? Buscar, int Posicion, int Total, string? Anterior, string? Siguiente,
+    bool? ExisteEnBase, bool TieneFotoEnBase);
+
+public class GuardarFotoRequest
+{
+    public string Nombre { get; set; } = "";
+    public string Version { get; set; } = "";
+    public int X { get; set; }
+    public int Y { get; set; }
+    public int Ancho { get; set; }
+    public int Alto { get; set; }
+    public int Rotacion { get; set; }
+}

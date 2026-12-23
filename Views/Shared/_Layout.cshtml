@@ -1,0 +1,71 @@
+@{
+    var accion = ViewContext.RouteData.Values["action"]?.ToString();
+    var enCamara = accion == "Camara";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <partial name="_Cabeza" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Fotos" asp-action="Index">
+                    <img src="~/img/logo_psm.png" alt="Logo institucional" class="me-2" />
+                    <span class="d-flex flex-column lh-sm">
+                        <span class="brand-title">Fotos de alumnos</span>
+                        <span class="brand-subtitle d-none d-sm-inline">PSM BARCELONA</span>
+                    </span>
+                </a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                            aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+                            <li class="nav-item">
+                                <a class="nav-link @(enCamara ? "" : "active")" asp-controller="Fotos" asp-action="Index">
+                                    <i class="fas fa-images me-1" aria-hidden="true"></i> Pendientes
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(enCamara ? "active" : "")" asp-controller="Fotos" asp-action="Camara">
+                                    <i class="fas fa-camera me-1" aria-hidden="true"></i> Tomar foto
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="dropdown">
+                            <button class="dropdown-toggle d-flex align-items-center gap-2 user-box px-3 py-2"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="rounded-circle user-avatar d-flex align-items-center justify-content-center"><i class="fas fa-user"></i></span>
+                                <span class="fw-semibold small">@User.Identity.Name</span>
+                                <i class="fas fa-chevron-down text-muted small"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end p-2">
+                                <form asp-controller="Cuenta" asp-action="Salir" method="post">
+                                    <button class="dropdown-item text-danger" id="salir">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+    <main class="flex-grow-1">
+        <div class="container-fluid py-3" style="max-width:1420px">@RenderBody()</div>
+    </main>
+    <footer class="border-top py-3 bg-white mt-auto">
+        <div class="container-fluid px-4 text-muted small">Copyright © @DateTime.Now.Year PSM BARCELONA | Fotos de alumnos</div>
+    </footer>
+    <partial name="_Pie" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

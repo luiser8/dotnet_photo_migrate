@@ -1,32 +1,53 @@
 using fotosmigracion.Db;
+using Microsoft.Data.SqlClient;
 using System.Collections;
 using System.Data;
 
 namespace fotosmigracion.Repository;
+
 public class RepositoryPhotos : IRepositoryPhotos
 {
     private readonly IDataTableExecute _dbCon;
-    private DataTable? _dt;
-    private readonly Hashtable _params;
+    private readonly IConnectionFactory _connectionFactory;
 
-    public RepositoryPhotos(IDataTableExecute dataTableExecute)
+    public RepositoryPhotos(IDataTableExecute dataTableExecute, IConnectionFactory connectionFactory)
     {
-        _dt = new DataTable();
-        _dbCon = dataTableExecute ?? throw new ArgumentNullException(nameof(dataTableExecute)); ;
-        _params = [];
+        _dbCon = dataTableExecute;
+        _connectionFactory = connectionFactory;
     }
 
     public async Task<int> UpdateAllFotosRepository(string cedula, byte[] newFoto)
     {
-        _params.Clear();
-        _params.Add("@Cedula", cedula);
-        _params.Add("@NewFoto", newFoto);
+        var parametros = new Hashtable
+        {
+            ["@Cedula"] = cedula,
+            ["@NewFoto"] = newFoto
+        };
 
-        _dt = await _dbCon.ExecuteAsync("SP_Update_newFotos", _params);
+        var dt = await _dbCon.ExecuteAsync("SP_Update_newFotos", parametros);
 
-        if (_dt.Rows.Count == 0)
-            return 0;
+        if (!_dbCon.ErrorStatus)
+            throw new InvalidOperationException(_dbCon.ErrorMsg);
 
-        return Convert.ToInt32(_dt.Rows[_dt.Rows.Count - 1]["idAl"]);
+        // El SP captura sus errores y los devuelve como una fila con la columna ERROR.
+        if (dt.Columns.Contains("ERROR"))
+            throw new InvalidOperationException($"SQL Error: {(dt.Rows.Count > 0 ? dt.Rows[0]["ERROR"] : "desconocido")}");
+
+        return dt.Rows.Count == 0 ? 0 : Convert.ToInt32(dt.Rows[^1]["IdAl"]);
+    }
+
+    public async Task<AlumnoFoto?> ObtenerFotoAsync(string cedula, CancellationToken ct = default)
+    {
+        await using var connection = _connectionFactory.CreateConnection();
+        await using var command = new SqlCommand(
+            "SELECT TOP 1 IdAl, Foto FROM dbo.Alumnos WHERE Cedula = @Cedula", connection);
+        command.Parameters.Add("@Cedula", SqlDbType.VarChar, 25).Value = cedula;
+
+        await connection.OpenAsync(ct);
+        await using var reader = await command.ExecuteReaderAsync(ct);
+        if (!await reader.ReadAsync(ct))
+            return null;
+
+        return new AlumnoFoto(Convert.ToInt32(reader["IdAl"]), reader["Foto"] as byte[]);
     }
 }

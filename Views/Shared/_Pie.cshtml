@@ -1,0 +1,16 @@
+<div id="loading-backdrop" class="d-none" role="status" aria-label="Cargando">
+    <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+</div>
+<div id="avisos" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1100"></div>
+<template id="plantilla-aviso">
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex p-3">
+            <div class="toast-body d-flex align-items-center flex-grow-1 p-0 pe-4">
+                <i class="fas fs-5 me-2" aria-hidden="true"></i><span class="texto"></span>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar aviso"></button>
+        </div>
+    </div>
+</template>
+<script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,0 +1,48 @@
+@model string
+@{ ViewData["Title"] = "Tomar foto"; }
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="pagina-encabezado py-3 px-4">
+        <h1 class="h3 fw-semibold mb-0">Tomar foto</h1>
+        <small class="opacity-75">Captura con la cámara y pasa al recorte</small>
+    </div>
+    <form id="camara" class="editor p-4" asp-action="Capturar" method="post">
+        <div class="lienzo visor">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="captura" hidden></canvas>
+        </div>
+        <aside class="d-flex flex-column gap-3">
+            <div>
+                <label for="cedula" class="form-label small text-muted fw-semibold">Cédula</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="fas fa-id-card text-muted"></i></span>
+                    <input id="cedula" name="cedula" class="form-control" value="@Model" required maxlength="25" autocomplete="off" />
+                </div>
+            </div>
+            <div>
+                <label for="dispositivo" class="form-label small text-muted fw-semibold">Cámara</label>
+                <select id="dispositivo" class="form-select" disabled></select>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" id="tomar" class="btn btn-sigb-primary rounded-pill flex-fill" disabled><i class="fas fa-camera me-1"></i> Tomar foto</button>
+                <button type="button" id="repetir" class="btn btn-outline-sigb-navy rounded-pill px-4" hidden>Repetir</button>
+                <button id="usar" class="btn btn-sigb-primary rounded-pill flex-fill" hidden>Usar y recortar</button>
+            </div>
+        </aside>
+    </form>
+</div>
+
+<div class="modal fade" id="reemplazar" tabindex="-1" aria-labelledby="reemplazarTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 overflow-hidden">
+            <div class="modal-header pagina-encabezado border-0"><h2 class="modal-title h5" id="reemplazarTitulo">Reemplazar foto</h2></div>
+            <div class="modal-body" id="reemplazarTexto"></div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-sigb-primary rounded-pill px-4" id="confirmarReemplazo">Reemplazar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <script src="~/js/camara.js" asp-append-version="true"></script> }

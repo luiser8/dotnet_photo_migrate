@@ -67,7 +67,7 @@ public class AccesoService : IAccesoService
         catch (LdapException ex)
         {
             _logger.LogError(ex, "No se pudo consultar el dominio {Dominio}", _dominio.Nombre);
-            return new(null, "No se pudo consultar el dominio. Intenta de nuevo o avisa a sistemas.");
+            return new(null, "No se pudo consultar el dominio. Intenta de nuevo o comunicate con IT.");
         }
     }
 

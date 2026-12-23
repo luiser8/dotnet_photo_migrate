@@ -24,6 +24,8 @@ public class AccesoService : IAccesoService
 
     public bool UsaDominio => _dominio.Habilitado;
 
+    public string? Dominio => _dominio.Habilitado ? _dominio.Nombre : null;
+
     public ResultadoAcceso Validar(string usuario, string clave, IPAddress? origen)
     {
         usuario = usuario.Trim();

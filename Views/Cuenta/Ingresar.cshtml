@@ -11,7 +11,7 @@
     }
     <div class="mb-3">
         <h1 class="h4 fw-semibold mb-1" style="color:var(--sigb-primary)">Inicia sesión</h1>
-        @if (Model.UsaDominio)
+        @if (Model.Dominio is not null)
         {
             <p class="text-muted small mb-0">Usa el mismo usuario y contraseña con los que entras a tu computadora</p>
         }
@@ -24,7 +24,7 @@
             <input id="usuario" name="Usuario" class="form-control" value="@Model.Usuario" autocomplete="username" required autofocus />
         </div>
     </div>
-    <div class="mb-4">
+    <div class="mb-3">
         <label for="clave" class="form-label small text-muted fw-semibold">Contraseña</label>
         <div class="input-group">
             <span class="input-group-text"><i class="fas fa-lock text-muted"></i></span>
@@ -33,6 +33,18 @@
                 <i class="fas fa-eye"></i>
             </button>
         </div>
+    </div>
+    <div class="modo-ingreso small mb-4">
+        @if (Model.Dominio is not null)
+        {
+            <i class="fas fa-network-wired" aria-hidden="true"></i>
+            <span>Ingreso por controlador de dominio habilitado: <strong>@Model.Dominio</strong></span>
+        }
+        else
+        {
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span>Estás entrando en <strong>modo administrador</strong></span>
+        }
     </div>
     <button class="btn btn-ingresar w-100" id="ingresar"><i class="fas fa-right-to-bracket me-2"></i>Iniciar sesión</button>
 </form>

@@ -28,7 +28,7 @@ public class CuentaController : Controller
         if (User.Identity?.IsAuthenticated == true)
             return Volver(returnUrl);
 
-        return View(new IngresarViewModel { ReturnUrl = returnUrl, UsaDominio = _acceso.UsaDominio });
+        return View(new IngresarViewModel { ReturnUrl = returnUrl, Dominio = _acceso.Dominio });
     }
 
     [HttpPost, AllowAnonymous, EnableRateLimiting(LimiteIngreso)]
@@ -40,7 +40,7 @@ public class CuentaController : Controller
             _logger.LogWarning("Ingreso rechazado desde {Ip}", HttpContext.Connection.RemoteIpAddress);
             return View(new IngresarViewModel
             {
-                Usuario = datos.Usuario, ReturnUrl = datos.ReturnUrl, Error = r.Error, UsaDominio = _acceso.UsaDominio
+                Usuario = datos.Usuario, ReturnUrl = datos.ReturnUrl, Error = r.Error, Dominio = _acceso.Dominio
             });
         }
 

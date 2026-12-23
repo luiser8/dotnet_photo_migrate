@@ -71,6 +71,7 @@ body.bg-light { background-color: var(--sigb-fondo) !important; }
 .auth-logo img { max-width: 100%; max-height: 100%; }
 .auth-container .form-control { padding: .65rem .9rem; font-size: .95rem; }
 .auth-container .input-group-text { background: #fff; }
+.modo-ingreso { display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; border-radius: 12px; background: rgba(var(--sigb-primary-rgb), .05); color: var(--sigb-primary); overflow-wrap: anywhere; }
 .auth-container .btn-ingresar { --bs-btn-color: #fff; --bs-btn-bg: var(--sigb-primary); --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--sigb-primary-hover);
     --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--sigb-primary-hover); border: 0; border-radius: 12px; padding: .65rem 1rem; font-weight: 600; }
 
